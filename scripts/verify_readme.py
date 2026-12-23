@@ -132,7 +132,7 @@ def check_prose(readme, counts, rem, errors):
     checks = [
         (r"web image went from (\d+) fixable vulnerabilities", sum(web_before.values())),
         (r"fixable vulnerabilities \((\d+) HIGH\)", web_before.get("High", 0)),
-        (r"to (\d+) MEDIUM by moving", geo["after"]["trivy-image-web-fixable"].get("Medium", 0)),
+        (r"to (\d+) MEDIUM(?: by moving|;)", geo["after"]["trivy-image-web-fixable"].get("Medium", 0)),
         (r"medium-risk ZAP alerts on the geo page went from (\d+)", geo["before"]["zap-web"].get("Medium", 0)),
         (r"medium-risk ZAP alerts on the geo page went from \d+ to (\d+)", geo["after"]["zap-web"].get("Medium", 0)),
         (r"fm's (\w+) remaining\s+medium alerts", fm["after"]["zap-web"].get("Medium", 0)),

@@ -10,7 +10,8 @@ code; fixes pushed to three of them (17 commits).
 - **Limits:** passive ZAP baselines and OpenAPI-driven scans, not authenticated crawls; one person triaged; results
   depend on the scanners' vulnerability databases on the scan date.
 - **Evidence:** the trimmed scanner reports are in `results/raw/`; `scripts/counts.py` rebuilds `results/counts.json`
-  from them byte for byte, and `scripts/verify_readme.py` checks every number below against it (run in CI).
+  from them byte for byte, and `scripts/verify_readme.py` checks the results tables, the quoted vulnerability,
+  alert and commit counts, and the Semgrep tallies in `findings/` against it (run in CI).
 
 | Repository | What is exposed | Fixed in this review |
 |---|---|---|

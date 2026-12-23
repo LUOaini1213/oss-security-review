@@ -103,6 +103,7 @@ class VerifyReadmeTest(unittest.TestCase):
             ("README.md", "yes, 7 commits", "yes, 8 commits"),
             ("README.md", "`bda2f5d` security headers", "`bda2f5e` security headers"),
             ("README.md", "179 fixable vulnerabilities (44 HIGH) to 1 MEDIUM;", "180 fixable vulnerabilities (44 HIGH) to 1 MEDIUM;"),
+            ("README.md", "(44 HIGH) to 1 MEDIUM;", "(44 HIGH) to 0 MEDIUM;"),
             ("README.md", "gitleaks found 4 hits", "gitleaks found 5 hits"),
             ("README.md", "fixes pushed to three of them (17 commits)", "fixes pushed to three of them (18 commits)"),
             ("findings/civil-buddy-sme.md", "`dynamic-urllib-use-detected` (x24)", "`dynamic-urllib-use-detected` (x23)"),

@@ -7,7 +7,8 @@ usage: python scripts/trim_raw.py [--src DIR] [--dst DIR]
 
 What is dropped, and why: secret values and matched text (gitleaks Secret/Match, Trivy secret Match/Code,
 Semgrep `lines`), commit author names and e-mails, long advisory descriptions and references, and URL query
-strings in ZAP instances. What is kept is enough for scripts/counts.py to rebuild results/counts.json
+strings in ZAP instances. pip-audit packages with no known vulnerability are dropped too, so a clean report is an
+empty `dependencies` list. What is kept is enough for scripts/counts.py to rebuild results/counts.json
 byte for byte (`python scripts/counts.py --base results/raw --check`) and for a reader to see which rule fired
 where, on which package and version, with which fix.
 """

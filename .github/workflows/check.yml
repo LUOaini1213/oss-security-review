@@ -33,6 +33,6 @@ jobs:
         run: python scripts/verify_readme.py --online
       - name: tests (each check fails on a broken copy)
         run: python -m unittest discover -s tests -v
-      - name: shell scripts parse
+      - name: shell scripts parse and are executable (README calls them directly)
         if: matrix.os == 'ubuntu-latest'
-        run: for f in scripts/*.sh; do bash -n "$f" || exit 1; done
+        run: for f in scripts/*.sh; do bash -n "$f" && test -x "$f" || { echo "bad script $f"; exit 1; }; done
